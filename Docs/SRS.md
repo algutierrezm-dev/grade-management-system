@@ -1,3 +1,13 @@
+# Glossary
+
+| Term       | Spanish      | Definition                                                                                                                     |
+| ---------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Assesment  | Evaluación   | A general term that covers all types of evaluated academic activities.                                                         |
+| Grade      | Calificación | The score of a student on an specific assesment.                                                                               |
+|            |              |                                                                                                                                |
+| Manage     | Administrar  | This covers all the managing related actions (register, update, deactivate)                                                    |
+| Deactivate | Desactivar   | Since most of the information must be preserved there is no actual delete actions, just a way to hide it from the active ones. |
+
 # 1. Introduction
 
 ## 1.1 Purpose
@@ -115,23 +125,76 @@ Any error encountered will be properly displayed so the user can identify what's
 - The browser must have JavaScript enabled to get the full experience of the client application.
 - The frontend will be created using Angular and Tailwind CSS as a design dependency.
 
-# 3. External Interface Requirements
+# 3. System Features and Functional Requirements
 
-## 3.1 User Interfaces
+## 3.1 User Management & Authentication
+
+| ID    | Requirement                                                                                                                      |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------- |
+| FR-01 | The system **MUST** provide an auth page.                                                                                        |
+| FR-02 | The system **SHOULD** provide a password recovery via e-mail if the user forgets it's password.                                  |
+| FR-03 | The password **MUST** be hashed and inaccessible by anyone from inside the program.                                              |
+| FR-04 | The Super Administrator **MUST** use a passkey and can dissable it's password.                                                   |
+| FR-05 | The system **MUST** have a setting to force administrative roles to use passkeys as a 2FA.                                       |
+| FR-06 | Any administrative role **CAN** use a passkey.                                                                                   |
+| FR-07 | In order to download any table of information the user **MUST** use its passkey, fallback to password if setting not configured. |
+| FR-08 | The administrators **MAY** manage users.                                                                                         |
+| FR-09 | The administrators **MAY** manage coordinators.                                                                                  |
+| FR-10 | The administrators **MAY** manage teachers.                                                                                      |
+| FR-12 | The administrators **MAY** manage parents.                                                                                       |
+
+## 3.2 Teacher Management
+
+
+## 3.3 Enrollment Management
+
+| ID  | Requirement                                                                                                          |
+| --- | -------------------------------------------------------------------------------------------------------------------- |
+|     | An administrator **CAN** register a preset for a regular enrollment.                                                 |
+|     | An administrator **CAN** update a preset for a regular enrollment.                                                   |
+|     | An administrator **CAN** update all regular enrollments made from a preset (this won't affect iregular enrollments). |
+|     |                                                                                                                      |
+
+## 3.3 Student & Enrollments Management
+
+| ID  | Requirement                                                                 |
+| --- | --------------------------------------------------------------------------- |
+|     | An administrator **CAN** register a student.                                |
+|     | An administrator **CAN** update the information of a student.               |
+|     | An administrator **CAN** deactivate a student if all their enrollments are. |
+
+
 
 **Authentication:**
 - Sign in page
 
-**Users Management:**
+**Users Module Management:**
 - User List
 - User Details
 - Create User
 - Edit User
-- Delete User Confirmation
-- 
-- Administrator Coordinator Management
-- Administrator Student Management
-- Administrator Teacher Management
+- Deactivate User Confirmation
+
+**Student Module Management:**
+- Student List
+- Student Details
+- Register Student
+- Update Student
+- Deactivate Student
+
+**Teacher Module Management:**
+- Teacher List
+- Teacher Details
+- Register Teacher
+- Update Teacher
+- Deactivate Teacher
+
+**Coordinator Modules Management:**
+- Coordinator List
+- Coordinator Details
+- Register Coordinator
+- Update Coordinator
+- Deactivate Coordinator
 
 **Dashboard:**
 - Administrator Dashboard
